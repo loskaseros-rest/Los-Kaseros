@@ -96,7 +96,7 @@
       padding: 0.5rem 1.2rem; border-radius: 20px; cursor: pointer; transition: 0.3s;
     }
     .filter-btn.active, .filter-btn:hover { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
     .menu-item {
       background: var(--bg-secondary); border: 1px solid var(--border); padding: 1.5rem;
       border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
@@ -106,6 +106,16 @@
     .price { color: var(--accent); font-weight: 600; font-size: 1.1rem; }
     .category-tag { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
     .item-desc { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+    /* Opciones seleccionables dentro de cada plato */
+    .item-options { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.85rem; }
+    .option-row { display: flex; flex-direction: column; gap: 0.25rem; }
+    .option-row label { font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+    .option-select {
+      background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-light);
+      padding: 0.55rem 0.65rem; border-radius: 4px; font-family: inherit; font-size: 0.88rem;
+    }
+    .option-select:focus { outline: none; border-color: var(--accent); }
 
     .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; z-index: 1100; }
     .overlay.open { display: block; }
@@ -119,8 +129,8 @@
     .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
     .close-btn { background: none; border: none; color: var(--text-light); font-size: 1.6rem; cursor: pointer; }
     .cart-items { margin: 1rem 0; display: flex; flex-direction: column; gap: 0.9rem; }
-    .cart-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
-    .qty-controls { display: flex; align-items: center; gap: 0.45rem; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; gap: 0.5rem; }
+    .qty-controls { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
     .qty-btn { background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-light); width: 26px; height: 26px; cursor: pointer; border-radius: 4px; }
     .remove-btn { color: #ef4444; background: none; border: none; cursor: pointer; font-size: 0.8rem; margin-left: 0.4rem; }
 
@@ -202,7 +212,7 @@
 
   <section id="menu">
     <h2 class="section-title">Nuestro Menú</h2>
-    <p class="section-sub">Agrega tus platos y pulsa el ícono del carrito arriba para completar el pago</p>
+    <p class="section-sub">Personaliza tus opciones, agrega al carrito y pulsa el ícono arriba para completar el pago</p>
     <div class="filters">
       <button class="filter-btn active" onclick="filterMenu('Todos', this)">Todos</button>
       <button class="filter-btn" onclick="filterMenu('Desayunos', this)">Desayunos</button>
@@ -301,19 +311,62 @@
       { id: 2, name: "Arepa de Chocolo con Quesito", category: "Desayunos", price: 14000, desc: "Arepa dulce recién asada acompañada de abundante quesito campesino." },
       { id: 3, name: "Desayuno Montañero con Chicharrón", category: "Desayunos", price: 19000, desc: "Carne asada o chicharrón carnudo, huevos revueltos, arepa y chocolate o café." },
 
-      { id: 4, name: "Menú del Día", category: "Almuerzos", price: 16000, desc: "Sopa del día, principio, proteína a elección, arroz, tajada madura, ensalada y sobremesa." },
+      {
+        id: 4,
+        name: "Arma tu Plato",
+        category: "Almuerzos",
+        price: 16000,
+        desc: "Incluye aguapanela fría con limón, arroz blanco o de coco, más el tipo de sopa y la carne que prefieras.",
+        options: [
+          { label: "Elige tu carne", choices: ["Pollo a la Plancha", "Carne Asada", "Chicharrón Carnudo", "Carne Molida", "Pechuga Gratinada"] },
+          { label: "Elige tu arroz", choices: ["Arroz Blanco", "Arroz de Coco"] },
+          { label: "Elige tu sopa", choices: ["Sopa de Guineo", "Sancocho", "Sopa de Verduras", "Crema del Día", "Sin Sopa"] }
+        ]
+      },
       { id: 5, name: "Sopa del Día", category: "Almuerzos", price: 10000, desc: "Porción generosa de sopa casera recién hecha acompañada de arroz y aguacate." },
       { id: 6, name: "Bandeja Paisa Kasera", category: "Almuerzos", price: 28000, desc: "Frijoles calados, arroz, chicharrón, carne molida, chorizo, huevo frito, maduro, arepa y aguacate." },
       { id: 7, name: "Cazuela de Frijoles Antioqueña", category: "Almuerzos", price: 24000, desc: "Frijoles con chicharrón picado, maduritos, ripio de papa, aguacate, arroz y arepa." },
       { id: 8, name: "Mondongo Paisa del Día", category: "Almuerzos", price: 22000, desc: "Sopa tradicional de mondongo acompañada de arroz blanco, banano, aguacate y arepa." },
 
-      { id: 9, name: "Adición de Carne", category: "Adiciones", price: 8000, desc: "Porción extra de carne a la plancha, molida o chicharrón carnudo." },
-      { id: 10, name: "Adición de Frijoles", category: "Adiciones", price: 5500, desc: "Taza adicional de frijoles antioqueños calados." },
-      { id: 11, name: "Adición de Arroz", category: "Adiciones", price: 4000, desc: "Porción adicional de arroz blanco suelto." },
+      {
+        id: 9,
+        name: "Adición de Carne",
+        category: "Adiciones",
+        price: 8000,
+        options: [
+          { label: "Elige la carne", choices: ["Pollo a la Plancha", "Carne Asada", "Chicharrón Carnudo", "Carne Molida", "Chorizo Antioqueño"] }
+        ]
+      },
+      {
+        id: 10,
+        name: "Adición de Arroz",
+        category: "Adiciones",
+        price: 4000,
+        options: [
+          { label: "Tipo de arroz", choices: ["Arroz Blanco", "Arroz de Coco"] }
+        ]
+      },
+      { id: 11, name: "Adición de Frijoles", category: "Adiciones", price: 5500, desc: "Taza adicional de frijoles antioqueños calados." },
       { id: 12, name: "Adición de Maduro Frito", category: "Adiciones", price: 3500, desc: "Tajadas de plátano maduro doradas al momento." },
 
-      { id: 13, name: "Jugo Natural en Agua", category: "Bebidas", price: 6500, desc: "Sabores disponibles: Maracuyá, Fresa, Guanábana y Tomate de Árbol." },
-      { id: 14, name: "Jugo Natural en Leche", category: "Bebidas", price: 8000, desc: "Cremoso en leche. Sabores disponibles: Maracuyá, Fresa, Guanábana y Tomate de Árbol." },
+      {
+        id: 13,
+        name: "Jugo Natural en Agua",
+        category: "Bebidas",
+        price: 6500,
+        options: [
+          { label: "Elige el sabor", choices: ["Maracuyá", "Fresa", "Guanábana", "Tomate de Árbol"] }
+        ]
+      },
+      {
+        id: 14,
+        name: "Jugo Natural en Leche",
+        category: "Bebidas",
+        price: 8000,
+        options: [
+          { label: "Elige el sabor", choices: ["Maracuyá", "Fresa", "Guanábana", "Tomate de Árbol"] }
+        ]
+      },
       { id: 15, name: "Aguapanela Fría con Limón", category: "Bebidas", price: 6000, desc: "Refrescante aguapanela tradicional bien fría con limón." }
     ];
 
@@ -359,6 +412,36 @@
           topDiv.appendChild(descP);
         }
 
+        if (item.options && item.options.length > 0) {
+          const optsContainer = document.createElement('div');
+          optsContainer.className = 'item-options';
+
+          item.options.forEach((opt, optIdx) => {
+            const row = document.createElement('div');
+            row.className = 'option-row';
+
+            const lbl = document.createElement('label');
+            lbl.textContent = opt.label + ':';
+
+            const sel = document.createElement('select');
+            sel.className = 'option-select';
+            sel.id = 'opt-' + item.id + '-' + optIdx;
+
+            opt.choices.forEach(choice => {
+              const op = document.createElement('option');
+              op.value = choice;
+              op.textContent = choice;
+              sel.appendChild(op);
+            });
+
+            row.appendChild(lbl);
+            row.appendChild(sel);
+            optsContainer.appendChild(row);
+          });
+
+          topDiv.appendChild(optsContainer);
+        }
+
         const btn = document.createElement('button');
         btn.className = 'btn btn-outline';
         btn.textContent = 'Agregar al carrito';
@@ -378,24 +461,50 @@
 
     function addToCart(id) {
       const product = menuData.find(p => p.id === id);
-      const existing = cart.find(item => item.id === id);
-      if (existing) { existing.qty++; } else { cart.push({ ...product, qty: 1 }); }
+      let selectedDetails = [];
+
+      if (product.options && product.options.length > 0) {
+        product.options.forEach((opt, optIdx) => {
+          const selEl = document.getElementById('opt-' + id + '-' + optIdx);
+          if (selEl) {
+            selectedDetails.push(selEl.value);
+          }
+        });
+      }
+
+      const displayName = selectedDetails.length > 0
+        ? product.name + ' (' + selectedDetails.join(' | ') + ')'
+        : product.name;
+
+      const cartKey = id + '-' + selectedDetails.join('-');
+      const existing = cart.find(item => item.cartKey === cartKey);
+
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({
+          cartKey: cartKey,
+          id: product.id,
+          name: displayName,
+          price: product.price,
+          qty: 1
+        });
+      }
       updateCartUI();
     }
 
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
+    function changeQty(cartKey, delta) {
+      const item = cart.find(i => i.cartKey === cartKey);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) { cart = cart.filter(i => i.id !== id); }
+      if (item.qty <= 0) { cart = cart.filter(i => i.cartKey !== cartKey); }
       updateCartUI();
     }
 
-    function removeItem(id) {
-      cart = cart.filter(i => i.id !== id);
+    function removeItem(cartKey) {
+      cart = cart.filter(i => i.cartKey !== cartKey);
       updateCartUI();
     }
-
     function toggleAddressField() {
       const mode = document.getElementById('delivery-mode').value;
       document.getElementById('address-group').style.display = mode === 'delivery' ? 'flex' : 'none';
@@ -421,6 +530,7 @@
         cashGroup.style.display = 'flex';
       }
     }
+
     function updateCartUI() {
       const container = document.getElementById('cart-items');
       const countEl = document.getElementById('cart-count');
@@ -444,6 +554,7 @@
 
         const infoDiv = document.createElement('div');
         const itemTitle = document.createElement('strong');
+        itemTitle.style.fontSize = '0.9rem';
         itemTitle.textContent = item.name;
         const br = document.createElement('br');
         const itemPrice = document.createElement('small');
@@ -459,7 +570,7 @@
         const btnMinus = document.createElement('button');
         btnMinus.className = 'qty-btn';
         btnMinus.textContent = '-';
-        btnMinus.onclick = function() { changeQty(item.id, -1); };
+        btnMinus.onclick = function() { changeQty(item.cartKey, -1); };
 
         const spanQty = document.createElement('span');
         spanQty.textContent = item.qty;
@@ -467,12 +578,12 @@
         const btnPlus = document.createElement('button');
         btnPlus.className = 'qty-btn';
         btnPlus.textContent = '+';
-        btnPlus.onclick = function() { changeQty(item.id, 1); };
+        btnPlus.onclick = function() { changeQty(item.cartKey, 1); };
 
         const btnDel = document.createElement('button');
         btnDel.className = 'remove-btn';
         btnDel.textContent = 'Eliminar';
-        btnDel.onclick = function() { removeItem(item.id); };
+        btnDel.onclick = function() { removeItem(item.cartKey); };
 
         ctrlDiv.appendChild(btnMinus);
         ctrlDiv.appendChild(spanQty);
