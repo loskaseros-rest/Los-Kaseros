@@ -105,6 +105,7 @@
     .menu-header h3 { font-size: 1.4rem; }
     .price { color: var(--accent); font-weight: 600; font-size: 1.1rem; }
     .category-tag { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .item-desc { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; }
 
     .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; z-index: 1100; }
     .overlay.open { display: block; }
@@ -185,7 +186,7 @@
     <p class="section-sub">Tradición culinaria antioqueña en un ambiente moderno y elegante</p>
     <div class="highlights">
       <div class="card">
-        <h3>Horario Extendido</h3>
+        <h3>Horario</h3>
         <p>Abiertos de <strong>lunes a domingo desde las 7:00 de la mañana hasta las 4:00 de la tarde</strong> para acompañarte en tus desayunos y almuerzos.</p>
       </div>
       <div class="card">
@@ -206,6 +207,7 @@
       <button class="filter-btn active" onclick="filterMenu('Todos', this)">Todos</button>
       <button class="filter-btn" onclick="filterMenu('Desayunos', this)">Desayunos</button>
       <button class="filter-btn" onclick="filterMenu('Almuerzos', this)">Almuerzos</button>
+      <button class="filter-btn" onclick="filterMenu('Adiciones', this)">Adiciones</button>
       <button class="filter-btn" onclick="filterMenu('Bebidas', this)">Bebidas</button>
     </div>
     <div id="menu-container" class="menu-grid"></div>
@@ -295,14 +297,24 @@
     const COSTO_DOMICILIO = 5000;
 
     const menuData = [
-      { id: 1, name: "Calentado Paisa Tradicional", category: "Desayunos", price: 18000 },
-      { id: 2, name: "Arepa de Chocolo con Quesito", category: "Desayunos", price: 14000 },
-      { id: 3, name: "Desayuno Montañero con Chicharrón", category: "Desayunos", price: 19000 },
-      { id: 4, name: "Bandeja Paisa Kasera", category: "Almuerzos", price: 28000 },
-      { id: 5, name: "Cazuela de Frijoles Antioqueña", category: "Almuerzos", price: 24000 },
-      { id: 6, name: "Mondongo Paisa del Día", category: "Almuerzos", price: 22000 },
-      { id: 7, name: "Aguapanela Fría con Limón", category: "Bebidas", price: 6000 },
-      { id: 8, name: "Jugo Natural en Leche o Agua", category: "Bebidas", price: 7500 }
+      { id: 1, name: "Calentado Paisa Tradicional", category: "Desayunos", price: 18000, desc: "Frijoles, arroz, chicharrón, huevo al gusto y arepa con quesito." },
+      { id: 2, name: "Arepa de Chocolo con Quesito", category: "Desayunos", price: 14000, desc: "Arepa dulce recién asada acompañada de abundante quesito campesino." },
+      { id: 3, name: "Desayuno Montañero con Chicharrón", category: "Desayunos", price: 19000, desc: "Carne asada o chicharrón carnudo, huevos revueltos, arepa y chocolate o café." },
+
+      { id: 4, name: "Menú del Día", category: "Almuerzos", price: 16000, desc: "Sopa del día, principio, proteína a elección, arroz, tajada madura, ensalada y sobremesa." },
+      { id: 5, name: "Sopa del Día", category: "Almuerzos", price: 10000, desc: "Porción generosa de sopa casera recién hecha acompañada de arroz y aguacate." },
+      { id: 6, name: "Bandeja Paisa Kasera", category: "Almuerzos", price: 28000, desc: "Frijoles calados, arroz, chicharrón, carne molida, chorizo, huevo frito, maduro, arepa y aguacate." },
+      { id: 7, name: "Cazuela de Frijoles Antioqueña", category: "Almuerzos", price: 24000, desc: "Frijoles con chicharrón picado, maduritos, ripio de papa, aguacate, arroz y arepa." },
+      { id: 8, name: "Mondongo Paisa del Día", category: "Almuerzos", price: 22000, desc: "Sopa tradicional de mondongo acompañada de arroz blanco, banano, aguacate y arepa." },
+
+      { id: 9, name: "Adición de Carne", category: "Adiciones", price: 8000, desc: "Porción extra de carne a la plancha, molida o chicharrón carnudo." },
+      { id: 10, name: "Adición de Frijoles", category: "Adiciones", price: 5500, desc: "Taza adicional de frijoles antioqueños calados." },
+      { id: 11, name: "Adición de Arroz", category: "Adiciones", price: 4000, desc: "Porción adicional de arroz blanco suelto." },
+      { id: 12, name: "Adición de Maduro Frito", category: "Adiciones", price: 3500, desc: "Tajadas de plátano maduro doradas al momento." },
+
+      { id: 13, name: "Jugo Natural en Agua", category: "Bebidas", price: 6500, desc: "Sabores disponibles: Maracuyá, Fresa, Guanábana y Tomate de Árbol." },
+      { id: 14, name: "Jugo Natural en Leche", category: "Bebidas", price: 8000, desc: "Cremoso en leche. Sabores disponibles: Maracuyá, Fresa, Guanábana y Tomate de Árbol." },
+      { id: 15, name: "Aguapanela Fría con Limón", category: "Bebidas", price: 6000, desc: "Refrescante aguapanela tradicional bien fría con limón." }
     ];
 
     let cart = [];
@@ -339,6 +351,13 @@
         header.appendChild(price);
         topDiv.appendChild(tag);
         topDiv.appendChild(header);
+
+        if (item.desc) {
+          const descP = document.createElement('p');
+          descP.className = 'item-desc';
+          descP.textContent = item.desc;
+          topDiv.appendChild(descP);
+        }
 
         const btn = document.createElement('button');
         btn.className = 'btn btn-outline';
