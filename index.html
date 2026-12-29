@@ -71,7 +71,7 @@
       background: radial-gradient(circle at center, #1f1c14 0%, var(--bg-primary) 75%);
     }
     .hero h1 { font-size: clamp(2.8rem, 6vw, 4.5rem); color: var(--accent); margin-bottom: 1rem; }
-    .hero p { max-width: 600px; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; }
+    .hero p { max-width: 680px; color: var(--text-muted); font-size: 1.08rem; margin-bottom: 2rem; }
     .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
     .btn {
       padding: 0.85rem 1.8rem; border-radius: 4px; text-decoration: none; font-weight: 500;
@@ -84,7 +84,8 @@
 
     section { padding: 4.5rem 5%; max-width: 1100px; margin: 0 auto; }
     .section-title { text-align: center; font-size: 2.5rem; color: var(--accent); margin-bottom: 0.5rem; }
-    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 3rem; }
+    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 3rem; max-width: 720px; margin-left: auto; margin-right: auto; }
+    .section-sub strong { color: var(--text-light); display: block; font-size: 1.15rem; margin-bottom: 0.5rem; }
 
     .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
     .card { background: var(--bg-secondary); border: 1px solid var(--border); padding: 1.8rem; border-radius: 8px; }
@@ -183,8 +184,8 @@
   </nav>
 
   <header class="hero">
-    <h1>Sabor Kasero, Estilo Moderno</h1>
-    <p>Especialistas en desayunos tradicionales y almuerzos paisas preparados al momento con ingredientes frescos.</p>
+    <h1>Sabor Kasero</h1>
+    <p>Tu mesa de confianza para empezar el día o recargar energías. Aquí cocinamos como para los nuestros: desayunos tradicionales y almuerzos paisas preparados al momento, con ingredientes frescos y la sazón casera de toda la vida. Ven a disfrutar con la tranquilidad de estar comiendo como en tu propia casa.</p>
     <div class="hero-btns">
       <a href="#menu" class="btn btn-primary">Ver Menú</a>
       <button class="btn btn-outline" onclick="toggleCart()">Ir a Pagar</button>
@@ -193,7 +194,10 @@
 
   <section id="nosotros">
     <h2 class="section-title">Sobre Nosotros</h2>
-    <p class="section-sub">Tradición culinaria antioqueña en un ambiente moderno y elegante</p>
+    <p class="section-sub">
+      <strong>Tu lugar seguro para comer bien</strong>
+      En Los Kaseros somos una cocina de puertas abiertas donde compartimos el gusto por la buena mesa. Preparamos desayunos tradicionales y almuerzos paisas al instante con ingredientes frescos, para que disfrutes con la tranquilidad de estar en un hogar al que siempre quieres volver.
+    </p>
     <div class="highlights">
       <div class="card">
         <h3>Horario</h3>
