@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Los Kaseros | Desayunos y Almuerzos</title>
+  <title>Los Kaseros | Desayunos y Almuerzos Paisas</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -26,7 +26,6 @@
     }
     h1, h2, h3, .brand { font-family: 'Cormorant Garamond', serif; }
 
-    /* Barra de navegación */
     nav {
       position: fixed; top: 0; width: 100%;
       background: rgba(15, 15, 15, 0.95);
@@ -40,7 +39,6 @@
     .nav-links a { color: var(--text-light); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
     .nav-links a:hover { color: var(--accent); }
 
-    /* Botón con imagen de carrito */
     .cart-icon-btn {
       position: relative;
       background: rgba(212, 175, 55, 0.12);
@@ -67,7 +65,6 @@
     }
     .cart-icon-btn:hover .cart-badge { background: var(--bg-primary); color: var(--accent); }
 
-    /* Portada (Hero) */
     .hero {
       min-height: 75vh; display: flex; flex-direction: column; justify-content: center;
       align-items: center; text-align: center; padding: 6rem 5% 3rem;
@@ -85,17 +82,14 @@
     .btn-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
     .btn-outline:hover { background: rgba(212, 175, 55, 0.1); }
 
-    /* Secciones */
     section { padding: 4.5rem 5%; max-width: 1100px; margin: 0 auto; }
     .section-title { text-align: center; font-size: 2.5rem; color: var(--accent); margin-bottom: 0.5rem; }
     .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 3rem; }
 
-    /* Sobre Nosotros */
     .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
     .card { background: var(--bg-secondary); border: 1px solid var(--border); padding: 1.8rem; border-radius: 8px; }
     .card h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 0.5rem; }
 
-    /* Menú */
     .filters { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
     .filter-btn {
       background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-light);
@@ -112,7 +106,6 @@
     .price { color: var(--accent); font-weight: 600; font-size: 1.1rem; }
     .category-tag { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
 
-    /* Carrito Lateral y Pago */
     .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; z-index: 1100; }
     .overlay.open { display: block; }
     .drawer {
@@ -149,7 +142,6 @@
     }
     .total-line { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; color: var(--accent); padding-top: 0.5rem; }
 
-    /* Modal */
     .modal {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
       background: var(--bg-secondary); border: 1px solid var(--accent); padding: 2rem;
@@ -181,7 +173,7 @@
 
   <header class="hero">
     <h1>Sabor Kasero, Estilo Moderno</h1>
-    <p>Especialistas en desayunos tradicionales y almuerzos preparados al momento con ingredientes frescos.</p>
+    <p>Especialistas en desayunos tradicionales y almuerzos paisas preparados al momento con ingredientes frescos.</p>
     <div class="hero-btns">
       <a href="#menu" class="btn btn-primary">Ver Menú</a>
       <button class="btn btn-outline" onclick="toggleCart()">Ir a Pagar</button>
@@ -190,19 +182,19 @@
 
   <section id="nosotros">
     <h2 class="section-title">Sobre Nosotros</h2>
-    <p class="section-sub">Tradición culinaria en un ambiente moderno y elegante</p>
+    <p class="section-sub">Tradición culinaria antioqueña en un ambiente moderno y elegante</p>
     <div class="highlights">
       <div class="card">
         <h3>Horario Extendido</h3>
-        <p>Abiertos de lunes a domingo de <strong>7:00 AM a 4:00 PM</strong> para acompañarte en tus mañanas y tardes.</p>
+        <p>Abiertos de <strong>lunes a domingo desde las 7:00 de la mañana hasta las 4:00 de la tarde</strong> para acompañarte en tus desayunos y almuerzos.</p>
       </div>
       <div class="card">
         <h3>Retiro o Domicilio</h3>
-        <p>Recoge tu orden sin costo adicional en nuestro local o recíbela a domicilio por solo <strong>+$3.000 COP</strong>.</p>
+        <p>Recoge tu orden sin costo adicional en nuestro local o recíbela a domicilio por solo <strong>+$5.000 COP</strong>.</p>
       </div>
       <div class="card">
         <h3>Cocina al Momento</h3>
-        <p>Desde cachapas con queso de mano hasta nuestro pabellón criollo, todo se sirve recién hecho.</p>
+        <p>Desde un buen calentado paisa con arepa de chocolo y quesito hasta nuestra bandeja paisa con chicharrón carnudo y frijoles calados, todo se prepara al instante.</p>
       </div>
     </div>
   </section>
@@ -220,7 +212,7 @@
   </section>
 
   <footer>
-    <p>&copy; 2026 Los Kaseros. Todos los derechos reservados.</p>
+    <p>&copy; 2026 Los Kaseros. Pedidos y Nequi: 321 612 3397.</p>
   </footer>
 
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
@@ -266,7 +258,7 @@
 
       <div class="payment-details" id="payment-info">
         <strong>Transferencia a Nequi:</strong><br>
-        Número Nequi: <strong>300 000 0000</strong><br>
+        Número Nequi: <strong>321 612 3397</strong><br>
         Titular: Los Kaseros<br>
         Realiza el envío y escribe el número de comprobante abajo.
       </div>
@@ -286,30 +278,31 @@
         <span id="cart-total">$0</span>
       </div>
 
-      <button class="btn btn-primary" onclick="checkoutOrder()">Confirmar y Pagar</button>
+      <button class="btn btn-primary" onclick="checkoutOrder()">Confirmar y Enviar Pedido</button>
     </div>
   </aside>
 
   <div class="modal" id="confirm-modal">
-    <h3 id="modal-title">¡Orden Registrada!</h3>
+    <h3 id="modal-title">¡Orden Enviada!</h3>
     <p id="modal-body"></p>
     <button class="btn btn-primary" onclick="closeAll()">Aceptar</button>
   </div>
   <script>
-    const NUMERO_NEQUI = "300 000 0000";
+    const WHATSAPP_PEDIDOS = "573216123397";
+    const NUMERO_NEQUI = "321 612 3397";
     const TITULAR_NEQUI = "Los Kaseros";
     const ENLACE_PAGO_TARJETA = "https://wompi.co";
     const COSTO_DOMICILIO = 5000;
 
     const menuData = [
-      { id: 1, name: "Desayuno Kasero Completo", category: "Desayunos", price: 18000 },
-      { id: 2, name: "Cachapa con Queso de Mano", category: "Desayunos", price: 16000 },
-      { id: 3, name: "Empanadas Mixtas (3 und)", category: "Desayunos", price: 12000 },
-      { id: 4, name: "Pabellón Criollo Kasero", category: "Almuerzos", price: 25000 },
-      { id: 5, name: "Pollo a la Plancha Especial", category: "Almuerzos", price: 23000 },
-      { id: 6, name: "Sopa de Res (Día)", category: "Almuerzos", price: 20000 },
-      { id: 7, name: "Jugo Natural del Día", category: "Bebidas", price: 7000 },
-      { id: 8, name: "Café con Leche Grande", category: "Bebidas", price: 6000 }
+      { id: 1, name: "Calentado Paisa Tradicional", category: "Desayunos", price: 18000 },
+      { id: 2, name: "Arepa de Chocolo con Quesito", category: "Desayunos", price: 14000 },
+      { id: 3, name: "Desayuno Montañero con Chicharrón", category: "Desayunos", price: 19000 },
+      { id: 4, name: "Bandeja Paisa Kasera", category: "Almuerzos", price: 28000 },
+      { id: 5, name: "Cazuela de Frijoles Antioqueña", category: "Almuerzos", price: 24000 },
+      { id: 6, name: "Mondongo Paisa del Día", category: "Almuerzos", price: 22000 },
+      { id: 7, name: "Aguapanela Fría con Limón", category: "Bebidas", price: 6000 },
+      { id: 8, name: "Jugo Natural en Leche o Agua", category: "Bebidas", price: 7500 }
     ];
 
     let cart = [];
@@ -403,13 +396,12 @@
         infoBox.innerHTML = '<strong>Transferencia a Nequi:</strong><br>Número Nequi: <strong>' + NUMERO_NEQUI + '</strong><br>Titular: ' + TITULAR_NEQUI + '<br>Realiza el envío y escribe el número de comprobante abajo.';
         refGroup.style.display = 'flex';
       } else if (method === 'tarjeta') {
-        infoBox.innerHTML = '<strong>Pago con Tarjeta (Débito / Crédito):</strong><br>Al pulsar "Confirmar y Pagar", te llevaremos a nuestra pasarela segura (Wompi/Bold) vinculada a nuestra cuenta Nequi.';
+        infoBox.innerHTML = '<strong>Pago con Tarjeta (Débito / Crédito):</strong><br>Al pulsar "Confirmar y Enviar Pedido", se abrirá la pasarela segura vinculada a nuestro Nequi.';
       } else {
         infoBox.innerHTML = '<strong>Pago en Efectivo:</strong><br>Pagas en efectivo al recoger en el local o al domiciliario cuando llegue tu pedido.';
         cashGroup.style.display = 'flex';
       }
     }
-
     function updateCartUI() {
       const container = document.getElementById('cart-items');
       const countEl = document.getElementById('cart-count');
@@ -511,6 +503,33 @@
       if (method === 'efectivo' && !cashNote) return alert('Por favor indica con qué billete pagarás en efectivo.');
 
       const orderNum = 'LK-' + Math.floor(1000 + Math.random() * 9000);
+      let subtotal = 0;
+      let itemsList = "";
+
+      cart.forEach(item => {
+        subtotal += item.price * item.qty;
+        itemsList += "• " + item.qty + "x " + item.name + " (" + formatCOP(item.price * item.qty) + ")\n";
+      });
+
+      const deliveryFee = mode === 'delivery' ? COSTO_DOMICILIO : 0;
+      const totalFinal = formatCOP(subtotal + deliveryFee);
+
+      let pagoDetalle = "";
+      if (method === 'nequi') pagoDetalle = "Nequi (Comprobante: " + ref + ")";
+      else if (method === 'tarjeta') pagoDetalle = "Tarjeta (Pasarela vinculada a Nequi)";
+      else pagoDetalle = "Efectivo (" + cashNote + ")";
+
+      const mensajeWhatsApp =
+        "*NUEVO PEDIDO - LOS KASEROS*\n" +
+        "*Orden:* " + orderNum + "\n" +
+        "*Cliente:* " + name + "\n" +
+        "*Entrega:* " + (mode === 'delivery' ? "Domicilio a " + address : "Recoger en el local") + "\n\n" +
+        "*Detalle del Pedido:*\n" + itemsList + "\n" +
+        "*Total:* " + totalFinal + "\n" +
+        "*Método de pago:* " + pagoDetalle;
+
+      const urlWhatsApp = "https://wa.me" + WHATSAPP_PEDIDOS + "?text=" + encodeURIComponent(mensajeWhatsApp);
+
       cart = [];
       document.getElementById('customer-name').value = '';
       document.getElementById('delivery-address').value = '';
@@ -518,21 +537,20 @@
       document.getElementById('cash-amount').value = '';
       updateCartUI();
 
+      window.open(urlWhatsApp, '_blank');
+
       if (method === 'tarjeta') {
-        window.open(ENLACE_PAGO_TARJETA, '_blank');
+        setTimeout(function() {
+          window.open(ENLACE_PAGO_TARJETA, '_blank');
+        }, 600);
         showModal(
-          '¡Orden ' + orderNum + ' Creada!',
-          'Gracias ' + name + '. Completa el pago con tu tarjeta en la ventana de pago vinculada a Nequi que acabamos de abrir.'
-        );
-      } else if (method === 'efectivo') {
-        showModal(
-          '¡Orden ' + orderNum + ' Confirmada!',
-          'Gracias ' + name + '. Pago en efectivo registrado (' + cashNote + ').'
+          '¡Orden ' + orderNum + ' Lista!',
+          'Gracias ' + name + '. Hemos enviado tu pedido al WhatsApp 321 612 3397 y abierto la pasarela para completar el pago con tarjeta.'
         );
       } else {
         showModal(
-          '¡Orden ' + orderNum + ' Confirmada!',
-          'Gracias ' + name + '. Transferencia Nequi registrada con comprobante #' + ref + '.'
+          '¡Orden ' + orderNum + ' Enviada!',
+          'Gracias ' + name + '. Tu pedido y los datos de pago (' + pagoDetalle + ') se enviaron a nuestro WhatsApp 321 612 3397.'
         );
       }
     }
