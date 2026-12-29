@@ -25,6 +25,8 @@
       line-height: 1.6;
     }
     h1, h2, h3, .brand { font-family: 'Cormorant Garamond', serif; }
+
+    /* Barra de navegación */
     nav {
       position: fixed; top: 0; width: 100%;
       background: rgba(15, 15, 15, 0.95);
@@ -42,6 +44,8 @@
       padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: 500; transition: all 0.3s;
     }
     .cart-btn:hover { background: var(--accent); color: var(--bg-primary); }
+
+    /* Portada (Hero) */
     .hero {
       min-height: 85vh; display: flex; flex-direction: column; justify-content: center;
       align-items: center; text-align: center; padding: 6rem 5% 3rem;
@@ -58,12 +62,18 @@
     .btn-primary:hover { background: #e0be4b; }
     .btn-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
     .btn-outline:hover { background: rgba(212, 175, 55, 0.1); }
+
+    /* Secciones */
     section { padding: 5rem 5%; max-width: 1100px; margin: 0 auto; }
     .section-title { text-align: center; font-size: 2.5rem; color: var(--accent); margin-bottom: 0.5rem; }
     .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 3rem; }
+
+    /* Sobre Nosotros */
     .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
     .card { background: var(--bg-secondary); border: 1px solid var(--border); padding: 1.8rem; border-radius: 8px; }
     .card h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+    /* Menú */
     .filters { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
     .filter-btn {
       background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-light);
@@ -79,17 +89,8 @@
     .menu-header h3 { font-size: 1.4rem; }
     .price { color: var(--accent); font-weight: 600; font-size: 1.1rem; }
     .category-tag { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
-    .res-form {
-      max-width: 550px; margin: 0 auto; background: var(--bg-secondary); padding: 2rem;
-      border-radius: 8px; border: 1px solid var(--border); display: grid; gap: 1.2rem;
-    }
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    label { font-size: 0.9rem; color: var(--text-muted); }
-    input, select {
-      background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-light);
-      padding: 0.75rem; border-radius: 4px; font-family: inherit;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    /* Carrito Lateral */
     .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; z-index: 1100; }
     .overlay.open { display: block; }
     .drawer {
@@ -107,7 +108,16 @@
     .qty-btn { background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-light); width: 26px; height: 26px; cursor: pointer; border-radius: 4px; }
     .remove-btn { color: #ef4444; background: none; border: none; cursor: pointer; font-size: 0.85rem; margin-left: 0.5rem; }
     .cart-footer { border-top: 1px solid var(--border); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    label { font-size: 0.9rem; color: var(--text-muted); }
+    input, select {
+      background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-light);
+      padding: 0.75rem; border-radius: 4px; font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
     .total-line { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.1rem; color: var(--accent); }
+
+    /* Modal */
     .modal {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
       background: var(--bg-secondary); border: 1px solid var(--accent); padding: 2rem;
@@ -116,6 +126,7 @@
     .modal.open { display: block; }
     .modal h3 { color: var(--accent); font-size: 1.8rem; margin-bottom: 0.8rem; }
     .modal p { margin-bottom: 1.5rem; color: var(--text-light); }
+
     footer { text-align: center; padding: 2rem 5%; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; }
   </style>
 </head>
@@ -125,7 +136,6 @@
     <div class="nav-links">
       <a href="#nosotros">Nosotros</a>
       <a href="#menu">Menú</a>
-      <a href="#reservas">Reservas</a>
       <button class="cart-btn" onclick="toggleCart()">Pedido (<span id="cart-count">0</span>)</button>
     </div>
   </nav>
@@ -135,7 +145,7 @@
     <p>Especialistas en desayunos tradicionales y almuerzos preparados al momento con ingredientes frescos.</p>
     <div class="hero-btns">
       <a href="#menu" class="btn btn-primary">Ver Menú</a>
-      <a href="#reservas" class="btn btn-outline">Reservar Mesa</a>
+      <a href="#nosotros" class="btn btn-outline">Conócenos</a>
     </div>
   </header>
 
@@ -145,11 +155,11 @@
     <div class="highlights">
       <div class="card">
         <h3>Horario Extendido</h3>
-        <p>Abiertos de lunes a domingo de 7:00 AM a 4:00 PM. Reservas disponibles de 7:00 AM a 3:30 PM.</p>
+        <p>Abiertos de lunes a domingo de <strong>7:00 AM a 4:00 PM</strong> para acompañarte en tus mañanas y tardes.</p>
       </div>
       <div class="card">
         <h3>Retiro o Delivery</h3>
-        <p>Retira tu orden sin costo adicional en nuestro local o recíbela a domicilio por solo +$2.00.</p>
+        <p>Retira tu orden sin costo adicional en nuestro local o recíbela a domicilio por solo <strong>+$2.00</strong>.</p>
       </div>
       <div class="card">
         <h3>Cocina al Momento</h3>
@@ -168,36 +178,6 @@
       <button class="filter-btn" onclick="filterMenu('Bebidas', this)">Bebidas</button>
     </div>
     <div id="menu-container" class="menu-grid"></div>
-  </section>
-
-  <section id="reservas">
-    <h2 class="section-title">Reserva tu Mesa</h2>
-    <p class="section-sub">Horario de reservas: Lunes a domingo, 7:00 AM - 3:30 PM</p>
-    <form class="res-form" onsubmit="submitReservation(event)">
-      <div class="form-group">
-        <label for="res-name">Nombre completo</label>
-        <input type="text" id="res-name" required placeholder="Ej. María Pérez" />
-      </div>
-      <div class="form-group">
-        <label for="res-guests">Cantidad de personas</label>
-        <select id="res-guests" required>
-          <option value="1">1 persona</option>
-          <option value="2" selected>2 personas</option>
-          <option value="4">4 personas</option>
-          <option value="6">6 personas</option>
-          <option value="8+">8 o más personas</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="res-date">Fecha</label>
-        <input type="date" id="res-date" required />
-      </div>
-      <div class="form-group">
-        <label for="res-time">Hora (07:00 - 15:30)</label>
-        <input type="time" id="res-time" min="07:00" max="15:30" required />
-      </div>
-      <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
-    </form>
   </section>
 
   <footer>
@@ -369,40 +349,18 @@
       document.getElementById('overlay').classList.add('open');
     }
 
-    function submitReservation(e) {
-      e.preventDefault();
-      const name = document.getElementById('res-name').value;
-const guests = document.getElementById('res-guests').value;
-      const date = document.getElementById('res-date').value;
-      const time = document.getElementById('res-time').value;
-      showModal(
-        'Reserva Confirmada',
-        `Gracias ${name}, tu mesa para ${guests} persona(s) el ${date} a las ${time} ha sido agendada.`
-      );
-      e.target.reset();
-    }
-
     function checkoutOrder() {
-      if (cart.length === 0) {
-        alert('Agrega al menos un plato antes de confirmar.');
-        return;
-      }
+      if (cart.length === 0) return alert('Agrega al menos un plato antes de confirmar.');
       const mode = document.getElementById('delivery-mode').value;
       const address = document.getElementById('delivery-address').value.trim();
 
-      if (mode === 'delivery' && !address) {
-        alert('Por favor ingresa tu dirección para el delivery.');
-        return;
-      }1:38 p. m. 29/12/2026
+      if (mode === 'delivery' && !address) return alert('Por favor ingresa tu dirección para el delivery.');
 
       const orderNum = 'LK-' + Math.floor(1000 + Math.random() * 9000);
       cart = [];
       document.getElementById('delivery-address').value = '';
       updateCartUI();
-      showModal(
-        '¡Pedido Recibido!',
-        `Tu número de orden es ${orderNum}. ${mode === 'delivery' ? 'Pronto saldrá hacia: ' + address : 'Te esperamos en el local para retirarlo.'}`
-      );
+      showModal('¡Pedido Recibido!', `Tu número de orden es ${orderNum}. ${mode === 'delivery' ? 'Pronto saldrá hacia: ' + address : 'Te esperamos en el local para retirarlo.'}`);
     }
 
     renderMenu();
