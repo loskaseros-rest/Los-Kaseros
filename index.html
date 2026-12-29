@@ -40,10 +40,10 @@
     .nav-links a { color: var(--text-light); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
     .nav-links a:hover { color: var(--accent); }
 
-    /* Botón con ícono de carrito */
+    /* Botón con imagen de carrito */
     .cart-icon-btn {
       position: relative;
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(212, 175, 55, 0.12);
       border: 1px solid var(--accent);
       color: var(--accent);
       padding: 0.5rem 0.85rem;
@@ -65,14 +65,11 @@
       border-radius: 999px;
       transition: 0.3s;
     }
-    .cart-icon-btn:hover .cart-badge {
-      background: var(--bg-primary);
-      color: var(--accent);
-    }
+    .cart-icon-btn:hover .cart-badge { background: var(--bg-primary); color: var(--accent); }
 
     /* Portada (Hero) */
     .hero {
-      min-height: 80vh; display: flex; flex-direction: column; justify-content: center;
+      min-height: 75vh; display: flex; flex-direction: column; justify-content: center;
       align-items: center; text-align: center; padding: 6rem 5% 3rem;
       background: radial-gradient(circle at center, #1f1c14 0%, var(--bg-primary) 75%);
     }
@@ -172,7 +169,6 @@
       <a href="#nosotros">Nosotros</a>
       <a href="#menu">Menú</a>
       <button class="cart-icon-btn" onclick="toggleCart()" aria-label="Abrir carrito y pagar">
-        <!-- Imagen/Ícono SVG del carrito -->
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="9" cy="21" r="1"></circle>
           <circle cx="20" cy="21" r="1"></circle>
@@ -201,8 +197,8 @@
         <p>Abiertos de lunes a domingo de <strong>7:00 AM a 4:00 PM</strong> para acompañarte en tus mañanas y tardes.</p>
       </div>
       <div class="card">
-        <h3>Retiro o Delivery</h3>
-        <p>Retira tu orden sin costo adicional en nuestro local o recíbela a domicilio por solo <strong>+$2.00</strong>.</p>
+        <h3>Retiro o Domicilio</h3>
+        <p>Recoge tu orden sin costo adicional en nuestro local o recíbela a domicilio por solo <strong>+$5.000 COP</strong>.</p>
       </div>
       <div class="card">
         <h3>Cocina al Momento</h3>
@@ -213,7 +209,7 @@
 
   <section id="menu">
     <h2 class="section-title">Nuestro Menú</h2>
-    <p class="section-sub">Agrega tus platos y pulsa el carrito arriba para completar el pago</p>
+    <p class="section-sub">Agrega tus platos y pulsa el ícono del carrito arriba para completar el pago</p>
     <div class="filters">
       <button class="filter-btn active" onclick="filterMenu('Todos', this)">Todos</button>
       <button class="filter-btn" onclick="filterMenu('Desayunos', this)">Desayunos</button>
@@ -229,7 +225,6 @@
 
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-  <!-- Panel lateral del Carrito y Pago -->
   <aside class="drawer" id="cart-drawer">
     <div>
       <div class="drawer-header">
@@ -250,41 +245,45 @@
       <div class="form-group">
         <label for="delivery-mode">Modalidad de entrega</label>
         <select id="delivery-mode" onchange="toggleAddressField()">
-          <option value="pickup">Retiro en local (Gratis)</option>
-          <option value="delivery">Delivery (+$2.00)</option>
+          <option value="pickup">Recoger en el local (Gratis)</option>
+          <option value="delivery">Domicilio (+$5.000 COP)</option>
         </select>
       </div>
 
       <div class="form-group" id="address-group" style="display: none;">
         <label for="delivery-address">Dirección de entrega</label>
-        <input type="text" id="delivery-address" placeholder="Calle, sector, punto de referencia" />
+        <input type="text" id="delivery-address" placeholder="Calle, carrera, barrio, apartamento" />
       </div>
 
       <div class="form-group">
         <label for="payment-method">Método de pago</label>
         <select id="payment-method" onchange="updatePaymentInfo()">
-          <option value="pagomovil">Pago Móvil</option>
-          <option value="zelle">Zelle</option>
-          <option value="transferencia">Transferencia Bancaria</option>
-          <option value="efectivo">Efectivo (al recibir/retirar)</option>
+          <option value="nequi">Nequi (Transferencia directa)</option>
+          <option value="tarjeta">Tarjeta Débito / Crédito (Abono a Nequi)</option>
+          <option value="efectivo">Efectivo (al recibir o recoger)</option>
         </select>
       </div>
 
       <div class="payment-details" id="payment-info">
-        <strong>Datos Pago Móvil:</strong><br>
-        Banco: Banco de Venezuela (0102)<br>
-        Teléfono: 0414-0000000<br>
-        Cédula/RIF: V-00.000.000
+        <strong>Transferencia a Nequi:</strong><br>
+        Número Nequi: <strong>300 000 0000</strong><br>
+        Titular: Los Kaseros<br>
+        Realiza el envío y escribe el número de comprobante abajo.
       </div>
 
       <div class="form-group" id="ref-group">
-        <label for="payment-ref">Número de referencia (últimos 4-6 dígitos)</label>
-        <input type="text" id="payment-ref" placeholder="Ej. 482910" />
+        <label for="payment-ref">Número de comprobante / referencia Nequi</label>
+        <input type="text" id="payment-ref" placeholder="Ej. M123456" />
+      </div>
+
+      <div class="form-group" id="cash-group" style="display: none;">
+        <label for="cash-amount">¿Con qué billete vas a pagar? (Para llevar devuelta)</label>
+        <input type="text" id="cash-amount" placeholder="Ej. Billete de $50.000 o monto exacto" />
       </div>
 
       <div class="total-line">
         <span>Total a Pagar:</span>
-        <span id="cart-total">$0.00</span>
+        <span id="cart-total">$0</span>
       </div>
 
       <button class="btn btn-primary" onclick="checkoutOrder()">Confirmar y Pagar</button>
@@ -292,24 +291,32 @@
   </aside>
 
   <div class="modal" id="confirm-modal">
-    <h3 id="modal-title">¡Pago Registrado!</h3>
+    <h3 id="modal-title">¡Orden Registrada!</h3>
     <p id="modal-body"></p>
     <button class="btn btn-primary" onclick="closeAll()">Aceptar</button>
   </div>
-
   <script>
+    const NUMERO_NEQUI = "300 000 0000";
+    const TITULAR_NEQUI = "Los Kaseros";
+    const ENLACE_PAGO_TARJETA = "https://wompi.co";
+    const COSTO_DOMICILIO = 5000;
+
     const menuData = [
-      { id: 1, name: "Desayuno Kasero Completo", category: "Desayunos", price: 6.50 },
-      { id: 2, name: "Cachapa con Queso de Mano", category: "Desayunos", price: 5.50 },
-      { id: 3, name: "Empanadas Mixtas (3 und)", category: "Desayunos", price: 4.50 },
-      { id: 4, name: "Pabellón Criollo Kasero", category: "Almuerzos", price: 9.00 },
-      { id: 5, name: "Pollo a la Plancha Especial", category: "Almuerzos", price: 8.50 },
-      { id: 6, name: "Sopa de Res (Día)", category: "Almuerzos", price: 7.50 },
-      { id: 7, name: "Jugo Natural del Día", category: "Bebidas", price: 2.50 },
-      { id: 8, name: "Café con Leche Grande", category: "Bebidas", price: 2.00 }
+      { id: 1, name: "Desayuno Kasero Completo", category: "Desayunos", price: 18000 },
+      { id: 2, name: "Cachapa con Queso de Mano", category: "Desayunos", price: 16000 },
+      { id: 3, name: "Empanadas Mixtas (3 und)", category: "Desayunos", price: 12000 },
+      { id: 4, name: "Pabellón Criollo Kasero", category: "Almuerzos", price: 25000 },
+      { id: 5, name: "Pollo a la Plancha Especial", category: "Almuerzos", price: 23000 },
+      { id: 6, name: "Sopa de Res (Día)", category: "Almuerzos", price: 20000 },
+      { id: 7, name: "Jugo Natural del Día", category: "Bebidas", price: 7000 },
+      { id: 8, name: "Café con Leche Grande", category: "Bebidas", price: 6000 }
     ];
 
     let cart = [];
+
+    function formatCOP(value) {
+      return '$' + value.toLocaleString('es-CO');
+    }
 
     function renderMenu(filter = 'Todos') {
       const container = document.getElementById('menu-container');
@@ -319,16 +326,34 @@
       filtered.forEach(item => {
         const div = document.createElement('div');
         div.className = 'menu-item';
-        div.innerHTML = `
-          <div>
-            <span class="category-tag">${item.category}</span>
-            <div class="menu-header">
-              <h3>${item.name}</h3>
-              <span class="price">$${item.price.toFixed(2)}</span>
-            </div>
-          </div>
-          <button class="btn btn-outline" onclick="addToCart(${item.id})">Agregar al carrito</button>
-        `;
+
+        const topDiv = document.createElement('div');
+        const tag = document.createElement('span');
+        tag.className = 'category-tag';
+        tag.textContent = item.category;
+
+        const header = document.createElement('div');
+        header.className = 'menu-header';
+
+        const title = document.createElement('h3');
+        title.textContent = item.name;
+
+        const price = document.createElement('span');
+        price.className = 'price';
+        price.textContent = formatCOP(item.price);
+
+        header.appendChild(title);
+        header.appendChild(price);
+        topDiv.appendChild(tag);
+        topDiv.appendChild(header);
+
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-outline';
+        btn.textContent = 'Agregar al carrito';
+        btn.onclick = function() { addToCart(item.id); };
+
+        div.appendChild(topDiv);
+        div.appendChild(btn);
         container.appendChild(div);
       });
     }
@@ -369,19 +394,19 @@
       const method = document.getElementById('payment-method').value;
       const infoBox = document.getElementById('payment-info');
       const refGroup = document.getElementById('ref-group');
+      const cashGroup = document.getElementById('cash-group');
 
-      if (method === 'pagomovil') {
-        infoBox.innerHTML = '<strong>Datos Pago Móvil:</strong><br>Banco: Banco de Venezuela (0102)<br>Teléfono: 0414-0000000<br>Cédula/RIF: V-00.000.000';
+      refGroup.style.display = 'none';
+      cashGroup.style.display = 'none';
+
+      if (method === 'nequi') {
+        infoBox.innerHTML = '<strong>Transferencia a Nequi:</strong><br>Número Nequi: <strong>' + NUMERO_NEQUI + '</strong><br>Titular: ' + TITULAR_NEQUI + '<br>Realiza el envío y escribe el número de comprobante abajo.';
         refGroup.style.display = 'flex';
-      } else if (method === 'zelle') {
-        infoBox.innerHTML = '<strong>Datos Zelle:</strong><br>Correo: pagos@loskaseros.com<br>Titular: Los Kaseros';
-        refGroup.style.display = 'flex';
-      } else if (method === 'transferencia') {
-        infoBox.innerHTML = '<strong>Transferencia Bancaria:</strong><br>Cuenta Corriente: 0102-0000-00-0000000000<br>Titular: Los Kaseros';
-        refGroup.style.display = 'flex';
+      } else if (method === 'tarjeta') {
+        infoBox.innerHTML = '<strong>Pago con Tarjeta (Débito / Crédito):</strong><br>Al pulsar "Confirmar y Pagar", te llevaremos a nuestra pasarela segura (Wompi/Bold) vinculada a nuestra cuenta Nequi.';
       } else {
-        infoBox.innerHTML = '<strong>Pago en Efectivo:</strong><br>Cancelas el monto exacto al momento de retirar o recibir tu delivery.';
-        refGroup.style.display = 'none';
+        infoBox.innerHTML = '<strong>Pago en Efectivo:</strong><br>Pagas en efectivo al recoger en el local o al domiciliario cuando llegue tu pedido.';
+        cashGroup.style.display = 'flex';
       }
     }
 
@@ -394,7 +419,7 @@
 
       if (cart.length === 0) {
         container.innerHTML = '<p style="color: var(--text-muted);">Tu carrito está vacío. Agrega platos del menú.</p>';
-        totalEl.textContent = '$0.00';
+        totalEl.textContent = '$0';
         return;
       }
 
@@ -405,9 +430,115 @@
         subtotal += item.price * item.qty;
         const row = document.createElement('div');
         row.className = 'cart-row';
-        row.innerHTML = `
-          <div>
-            <strong>${item.name}</strong><br>
-            <small style="color: var(--accent);">$${(item.price * item.qty).toFixed(2)}</small>
-          </div>
-          <div class="qty-controls">
+
+        const infoDiv = document.createElement('div');
+        const itemTitle = document.createElement('strong');
+        itemTitle.textContent = item.name;
+        const br = document.createElement('br');
+        const itemPrice = document.createElement('small');
+        itemPrice.style.color = 'var(--accent)';
+        itemPrice.textContent = formatCOP(item.price * item.qty);
+        infoDiv.appendChild(itemTitle);
+        infoDiv.appendChild(br);
+        infoDiv.appendChild(itemPrice);
+
+        const ctrlDiv = document.createElement('div');
+        ctrlDiv.className = 'qty-controls';
+
+        const btnMinus = document.createElement('button');
+        btnMinus.className = 'qty-btn';
+        btnMinus.textContent = '-';
+        btnMinus.onclick = function() { changeQty(item.id, -1); };
+
+        const spanQty = document.createElement('span');
+        spanQty.textContent = item.qty;
+
+        const btnPlus = document.createElement('button');
+        btnPlus.className = 'qty-btn';
+        btnPlus.textContent = '+';
+        btnPlus.onclick = function() { changeQty(item.id, 1); };
+
+        const btnDel = document.createElement('button');
+        btnDel.className = 'remove-btn';
+        btnDel.textContent = 'Eliminar';
+        btnDel.onclick = function() { removeItem(item.id); };
+
+        ctrlDiv.appendChild(btnMinus);
+        ctrlDiv.appendChild(spanQty);
+        ctrlDiv.appendChild(btnPlus);
+        ctrlDiv.appendChild(btnDel);
+
+        row.appendChild(infoDiv);
+        row.appendChild(ctrlDiv);
+        container.appendChild(row);
+      });
+
+      const deliveryFee = document.getElementById('delivery-mode').value === 'delivery' ? COSTO_DOMICILIO : 0;
+      totalEl.textContent = formatCOP(subtotal + deliveryFee);
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+
+    function closeAll() {
+      document.getElementById('cart-drawer').classList.remove('open');
+      document.getElementById('confirm-modal').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+    }
+
+    function showModal(title, message) {
+      document.getElementById('cart-drawer').classList.remove('open');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = message;
+      document.getElementById('confirm-modal').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) return alert('Agrega al menos un plato antes de pagar.');
+      const name = document.getElementById('customer-name').value.trim();
+      const mode = document.getElementById('delivery-mode').value;
+      const address = document.getElementById('delivery-address').value.trim();
+      const method = document.getElementById('payment-method').value;
+      const ref = document.getElementById('payment-ref').value.trim();
+      const cashNote = document.getElementById('cash-amount').value.trim();
+
+      if (!name) return alert('Por favor escribe tu nombre.');
+      if (mode === 'delivery' && !address) return alert('Por favor ingresa tu dirección para el domicilio.');
+      if (method === 'nequi' && !ref) return alert('Por favor ingresa el número de comprobante Nequi.');
+      if (method === 'efectivo' && !cashNote) return alert('Por favor indica con qué billete pagarás en efectivo.');
+
+      const orderNum = 'LK-' + Math.floor(1000 + Math.random() * 9000);
+      cart = [];
+      document.getElementById('customer-name').value = '';
+      document.getElementById('delivery-address').value = '';
+      document.getElementById('payment-ref').value = '';
+      document.getElementById('cash-amount').value = '';
+      updateCartUI();
+
+      if (method === 'tarjeta') {
+        window.open(ENLACE_PAGO_TARJETA, '_blank');
+        showModal(
+          '¡Orden ' + orderNum + ' Creada!',
+          'Gracias ' + name + '. Completa el pago con tu tarjeta en la ventana de pago vinculada a Nequi que acabamos de abrir.'
+        );
+      } else if (method === 'efectivo') {
+        showModal(
+          '¡Orden ' + orderNum + ' Confirmada!',
+          'Gracias ' + name + '. Pago en efectivo registrado (' + cashNote + ').'
+        );
+      } else {
+        showModal(
+          '¡Orden ' + orderNum + ' Confirmada!',
+          'Gracias ' + name + '. Transferencia Nequi registrada con comprobante #' + ref + '.'
+        );
+      }
+    }
+
+    updatePaymentInfo();
+    renderMenu();
+  </script>
+</body>
+</html>
