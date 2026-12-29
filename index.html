@@ -218,7 +218,8 @@
       <button class="filter-btn" onclick="filterMenu('Desayunos', this)">Desayunos</button>
       <button class="filter-btn" onclick="filterMenu('Almuerzos', this)">Almuerzos</button>
       <button class="filter-btn" onclick="filterMenu('Adiciones', this)">Adiciones</button>
-      <button class="filter-btn" onclick="filterMenu('Bebidas', this)">Bebidas</button>
+      <button class="filter-btn" onclick="filterMenu('Bebidas Frías', this)">Bebidas Frías</button>
+      <button class="filter-btn" onclick="filterMenu('Bebidas Calientes', this)">Bebidas Calientes</button>
     </div>
     <div id="menu-container" class="menu-grid"></div>
   </section>
@@ -307,9 +308,36 @@
     const COSTO_DOMICILIO = 5000;
 
     const menuData = [
-      { id: 1, name: "Calentado Paisa Tradicional", category: "Desayunos", price: 18000, desc: "Frijoles, arroz, chicharrón, huevo al gusto y arepa con quesito." },
-      { id: 2, name: "Arepa de Chocolo con Quesito", category: "Desayunos", price: 14000, desc: "Arepa dulce recién asada acompañada de abundante quesito campesino." },
-      { id: 3, name: "Desayuno Montañero con Chicharrón", category: "Desayunos", price: 19000, desc: "Carne asada o chicharrón carnudo, huevos revueltos, arepa y chocolate o café." },
+      {
+        id: 1,
+        name: "Calentado Paisa Tradicional",
+        category: "Desayunos",
+        price: 18000,
+        desc: "Frijoles, arroz, chicharrón, huevo al gusto, arepa con quesito y café con leche (puedes cambiar la bebida).",
+        options: [
+          { label: "Elige tu bebida", choices: ["Café con leche", "Tinto", "Aguapanela con limón"] }
+        ]
+      },
+      {
+        id: 2,
+        name: "Arepa de Chocolo con Quesito",
+        category: "Desayunos",
+        price: 14000,
+        desc: "Arepa dulce recién asada con abundante quesito campesino y café con leche (puedes cambiar la bebida).",
+        options: [
+          { label: "Elige tu bebida", choices: ["Café con leche", "Tinto", "Aguapanela con limón"] }
+        ]
+      },
+      {
+        id: 3,
+        name: "Desayuno Montañero con Chicharrón",
+        category: "Desayunos",
+        price: 19000,
+        desc: "Carne asada o chicharrón carnudo, huevos revueltos, arepa y café con leche (puedes cambiar la bebida).",
+        options: [
+          { label: "Elige tu bebida", choices: ["Café con leche", "Tinto", "Aguapanela con limón"] }
+        ]
+      },
 
       {
         id: 4,
@@ -352,7 +380,7 @@
       {
         id: 13,
         name: "Jugo Natural en Agua",
-        category: "Bebidas",
+        category: "Bebidas Frías",
         price: 6500,
         options: [
           { label: "Elige el sabor", choices: ["Maracuyá", "Fresa", "Guanábana", "Tomate de Árbol"] }
@@ -361,13 +389,17 @@
       {
         id: 14,
         name: "Jugo Natural en Leche",
-        category: "Bebidas",
+        category: "Bebidas Frías",
         price: 8000,
         options: [
           { label: "Elige el sabor", choices: ["Maracuyá", "Fresa", "Guanábana", "Tomate de Árbol"] }
         ]
       },
-      { id: 15, name: "Aguapanela Fría con Limón", category: "Bebidas", price: 6000, desc: "Refrescante aguapanela tradicional bien fría con limón." }
+      { id: 15, name: "Aguapanela Fría con Limón", category: "Bebidas Frías", price: 6000, desc: "Refrescante aguapanela tradicional bien fría con limón." },
+
+      { id: 16, name: "Tinto", category: "Bebidas Calientes", price: 3000, desc: "Café negro recién colado." },
+      { id: 17, name: "Café con Leche", category: "Bebidas Calientes", price: 5000, desc: "Café caliente preparado en leche cremosa." },
+      { id: 18, name: "Chocolate", category: "Bebidas Calientes", price: 5500, desc: "Chocolate tradicional espumoso recién batido." }
     ];
 
     let cart = [];
